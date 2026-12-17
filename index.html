@@ -7,16 +7,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{font-family:'Inter',sans-serif;color:#16233a;background:#fff}
 a{text-decoration:none;color:inherit}
 .wrap{max-width:1180px;margin:auto;padding:0 20px}
-header{position:sticky;top:0;background:#fff;border-bottom:1px solid #eee;z-index:10}
+header{position:sticky;top:0;background:rgba(255,255,255,.96);border-bottom:1px solid #eee;z-index:10}
 .nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:16px;flex-wrap:wrap}
 .logo{font-family:'Playfair Display',serif;font-size:24px;letter-spacing:2px;color:#0b1f3a}
 .logo span{color:#b9975b}
 .menu{display:flex;gap:24px;font-size:14px;font-weight:500}
-.btn{background:#0b1f3a;color:#fff;padding:12px 20px;border-radius:6px;font-weight:600;display:inline-block}
+.menu a{transition:color .25s}
+.menu a:hover{color:#b9975b}
+.btn{background:#0b1f3a;color:#fff;padding:12px 20px;border-radius:6px;font-weight:600;display:inline-block;border:none;cursor:pointer;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px);background:#16325c}
 .btn.gold{background:#b9975b}
+.btn.gold:hover{background:#a8874e}
 .hero{background:#f7f5f0;padding:56px 0}
 .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 .eyebrow{color:#b9975b;letter-spacing:3px;font-size:12px;font-weight:700;margin-bottom:16px}
@@ -25,7 +30,7 @@ h1{font-size:52px}
 h1 em{color:#b9975b}
 .hero p{margin:20px 0;color:#5b6575;line-height:1.7}
 .search{background:#fff;padding:10px;border-radius:10px;display:flex;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.08);flex-wrap:wrap}
-.search input,.search select{flex:1;padding:12px;border:1px solid #ddd;border-radius:6px;min-width:130px}
+.search input,.search select{flex:1;padding:12px;border:1px solid #ddd;border-radius:6px;min-width:130px;font-family:inherit}
 .hero img{width:100%;height:520px;object-fit:cover;border-radius:16px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:36px 0;text-align:center}
 .stats b{font-family:'Playfair Display',serif;font-size:32px;color:#0b1f3a;display:block}
@@ -34,8 +39,10 @@ section{padding:64px 0}
 .center{text-align:center;margin-bottom:36px}
 .center h2{font-size:38px;margin:10px 0}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.card{border:1px solid #eee;border-radius:14px;overflow:hidden;background:#fff}
-.card img{width:100%;height:230px;object-fit:cover}
+.card{border:1px solid #eee;border-radius:14px;overflow:hidden;background:#fff;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(11,31,58,.12)}
+.card img{width:100%;height:230px;object-fit:cover;display:block;transition:transform .5s}
+.card:hover img{transform:scale(1.04)}
 .card div{padding:20px}
 .price{color:#b9975b;font-weight:700;font-size:20px;margin:8px 0}
 .card p{color:#667085;font-size:14px;line-height:1.6}
@@ -43,17 +50,29 @@ section{padding:64px 0}
 .why h2{color:#fff}
 .why .card{background:#122a4d;border:none;color:#fff}
 .why .card p{color:#cbd5e1}
-.review{font-size:15px}
 .cta{background:#f7f5f0;text-align:center}
 .cta h2{font-size:38px;margin-bottom:16px}
 .cta p{color:#5b6575;margin-bottom:24px}
 footer{background:#08172c;color:#cbd5e1;padding:36px 0;text-align:center;font-size:14px;line-height:1.8}
+/* Soft scroll animation */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:none}
 @media(max-width:800px){
 .hero-grid,.cards{grid-template-columns:1fr}
 .stats{grid-template-columns:repeat(2,1fr)}
 h1{font-size:40px}
 .menu{display:none}
+.hero{padding:36px 0}
 .hero img{height:340px}
+.logo{font-size:19px}
+.nav a[href^="tel"]{display:none}
+.nav{padding:14px 0}
+.btn{padding:10px 14px;font-size:14px}
+section{padding:48px 0}
+}
+@media(prefers-reduced-motion:reduce){
+*{transition:none!important;scroll-behavior:auto!important}
+.reveal{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -68,7 +87,7 @@ h1{font-size:40px}
 </div></header>
 
 <div class="hero"><div class="wrap hero-grid">
-<div>
+<div class="reveal">
 <div class="eyebrow">LUXURY LIVING, HANDPICKED FOR YOU</div>
 <h1>Find a Home That Feels Like <em>Success</em></h1>
 <p>We help buyers find homes they are proud to come back to. No pressure, no rushed decisions, just honest guidance from first viewing to final keys.</p>
@@ -78,10 +97,10 @@ h1{font-size:40px}
 <button class="btn" type="submit">Search Homes</button>
 </form>
 </div>
-<img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200" alt="Modern luxury home">
+<img class="reveal" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200" alt="Modern luxury home">
 </div></div>
 
-<div class="wrap stats">
+<div class="wrap stats reveal">
 <div><b>12+</b><span>Years Experience</span></div>
 <div><b>320+</b><span>Homes Sold</span></div>
 <div><b>4.9</b><span>Client Rating</span></div>
@@ -89,30 +108,30 @@ h1{font-size:40px}
 </div>
 
 <section id="properties"><div class="wrap">
-<div class="center"><div class="eyebrow">FEATURED PROPERTIES</div><h2>Homes We Are Proud to Show</h2></div>
+<div class="center reveal"><div class="eyebrow">FEATURED PROPERTIES</div><h2>Homes We Are Proud to Show</h2></div>
 <div class="cards">
-<div class="card"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900"><div><h3>The Maple Residence</h3><div class="price">$850,000</div><p>Austin, Texas<br>4 Beds · 3 Baths · 2,850 sqft</p></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900"><div><h3>Sunset Ridge Villa</h3><div class="price">$1,150,000</div><p>Scottsdale, Arizona<br>5 Beds · 4 Baths · 3,600 sqft</p></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=900"><div><h3>The Palm Court House</h3><div class="price">$1,450,000</div><p>Miami, Florida<br>5 Beds · 5 Baths · 4,200 sqft</p></div></div>
+<div class="card reveal"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900" alt="The Maple Residence"><div><h3>The Maple Residence</h3><div class="price">$850,000</div><p>Austin, Texas<br>4 Beds · 3 Baths · 2,850 sqft</p></div></div>
+<div class="card reveal"><img src="https://images.unsplash.com/photo-1605146769289-440113cc3d00?w=900" alt="Sunset Ridge Villa"><div><h3>Sunset Ridge Villa</h3><div class="price">$1,150,000</div><p>Scottsdale, Arizona<br>5 Beds · 4 Baths · 3,600 sqft</p></div></div>
+<div class="card reveal"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=900" alt="The Palm Court House"><div><h3>The Palm Court House</h3><div class="price">$1,450,000</div><p>Miami, Florida<br>5 Beds · 5 Baths · 4,200 sqft</p></div></div>
 </div></div></section>
 
 <section class="why" id="about"><div class="wrap">
-<div class="center"><div class="eyebrow">WHY VELORA</div><h2>Buying a Home Should Feel Clear</h2></div>
+<div class="center reveal"><div class="eyebrow">WHY VELORA</div><h2>Buying a Home Should Feel Clear</h2></div>
 <div class="cards">
-<div class="card"><div><h3>Honest Advice</h3><p>We tell you what we would tell our own family, even when it means waiting for a better home.</p></div></div>
-<div class="card"><div><h3>Handpicked Homes</h3><p>We do not send you everything. We send you homes that fit your life, budget, and future.</p></div></div>
-<div class="card"><div><h3>Support to the End</h3><p>From viewing to paperwork to keys, one team stays with you through the whole process.</p></div></div>
+<div class="card reveal"><div><h3>Honest Advice</h3><p>We tell you what we would tell our own family, even when it means waiting for a better home.</p></div></div>
+<div class="card reveal"><div><h3>Handpicked Homes</h3><p>We do not send you everything. We send you homes that fit your life, budget, and future.</p></div></div>
+<div class="card reveal"><div><h3>Support to the End</h3><p>From viewing to paperwork to keys, one team stays with you through the whole process.</p></div></div>
 </div></div></section>
 
 <section id="reviews"><div class="wrap">
-<div class="center"><div class="eyebrow">CLIENT REVIEWS</div><h2>People Who Found Their Place</h2></div>
+<div class="center reveal"><div class="eyebrow">CLIENT REVIEWS</div><h2>People Who Found Their Place</h2></div>
 <div class="cards">
-<div class="card"><div><p class="review">"They listened first. We never felt rushed, and we found a home we still love every day."</p><br><b>Sarah M.</b><p>Austin, Texas</p></div></div>
-<div class="card"><div><p class="review">"Clear, patient, and professional. Every question was answered before we even asked."</p><br><b>David &amp; Anna K.</b><p>Scottsdale, Arizona</p></div></div>
-<div class="card"><div><p class="review">"It felt personal, not like a sales process. I would recommend Velora to my family."</p><br><b>Michael R.</b><p>Miami, Florida</p></div></div>
+<div class="card reveal"><div><p>"They listened first. We never felt rushed, and we found a home we still love every day."</p><br><b>Sarah M.</b><p>Austin, Texas</p></div></div>
+<div class="card reveal"><div><p>"Clear, patient, and professional. Every question was answered before we even asked."</p><br><b>David &amp; Anna K.</b><p>Scottsdale, Arizona</p></div></div>
+<div class="card reveal"><div><p>"It felt personal, not like a sales process. I would recommend Velora to my family."</p><br><b>Michael R.</b><p>Miami, Florida</p></div></div>
 </div></div></section>
 
-<section class="cta" id="contact"><div class="wrap">
+<section class="cta" id="contact"><div class="wrap reveal">
 <h2>Book a Private Viewing</h2>
 <p>Tell us the kind of home you are looking for, and we will prepare a short list for you.</p>
 <a class="btn gold" href="mailto:hello@veloraestates.example">hello@veloraestates.example</a>
@@ -123,6 +142,19 @@ VELORA ESTATES<br>
 Luxury Living, Handpicked For You<br>
 Concept Project by Obafemi
 </footer>
+
+<script>
+const items=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+observer.unobserve(entry.target);
+}
+});
+},{threshold:0.12});
+items.forEach(item=>observer.observe(item));
+</script>
 
 </body>
 </html>
